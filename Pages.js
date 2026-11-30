@@ -22,9 +22,9 @@ function loadPage(p, t) {
 	}
     if(page == 3) {
         inpb.push(createInput(''));
+        inpb.push(createInput('', 'password'));
         inpb.push(createInput(''));
-        inpb.push(createInput(''));
-        inpb.push(createInput(''));
+        inpb.push(createInput('', 'password'));
         butt.push(new buttons(ss[0] / 2 - (200 * size[0]) / 2, 340,100,35, 1, 0))
         butt.push(new buttons(ss[0] / 2 - (200 * size[0]) / 2, 590,100,35, 1, 1))
     }   
