@@ -7,26 +7,30 @@ var img = []
 var fonts = []
 var gitlink = "https://github.com/Skykidzz/Marlowby"
 var li = [0]
+var lodp = 0;
 
 function preload() {
  	   fonts.push("default")
 	   fonts.push(loadFont("Fonts/Gabriola.ttf"))
 	   img.push(loadImage("Images/logoo.png"))
-	   img.push(loadImage("Images/DSC02627.jpg"))
 	   img.push(loadImage("Images/background.jpg"))
 	   img.push(loadImage("Images/blue.png"))
+	   img.push(loadImage("Images/florida (dexta).png"))
+	   img.push(loadImage("Images/homepage.png"))
+	   img.push(loadImage("Images/washington.jpg"))
+	   img.push(loadImage("Images/newyork.png"))
+
 }
 
 function setup() {
 	// [Background, Misc A, Misc B,  Nav bar, Text]
-	cosc = [color(0,0,0), color(30,30,30), color(0,0,0,60), color(50,50,50, 200), color(255,255,255)]
+	cosc = [color(0,0,0), color(30,30,30), color(0,0,0,100), color(50,50,50, 200), color(255,255,255)]
 	createWindow(400, 1800)
-	//sendInfo({pack: "remacc", usern: 0}, false)
 	ScreenCorrection();
 	loadPage(0, 0);
 	background(100);
-	for(var i = 4; i > -1; i--) {
-        butt.push(new buttons(ss[2] - 125 * (i + 1), 0, 125, 70, 0, -(i - 4)))
+	for(var i = 3; i > -1; i--) {
+        butt.push(new buttons(ss[2] - 125 * (i + 1), 0, 125, 70, 0, -(i - 3)))
        }
 }
 
@@ -55,17 +59,20 @@ function draw() {
 	delh = deltaTime / 20;
 	ScreenCorrection();
 	background(cosc[0])
-	image(img[2], 0,0,ss[0],ss[1] * size[0])
+	image(img[4], 0,0,ss[0],ps[1]* size[0])
 	push()
 	fill(cosc[3])
 	noStroke()
-	rect(0,0,210 * size[0], 70 * size[0])
+	rect(0,0,210 * size[0], 80 * size[0], 0, 0, 5, 0)
 	image(img[0], 10 * size[0], 10 * size[0], 50 * size[0], 50 * size[0])
 	push()
 	textSize(35 * size[0])
 	fill(cosc[4])
 	textFont(fonts[1])
 	text("Marlowby", 80 * size[0], 45 * size[0])
+	textSize(15 * size[0])
+	text('"Explore Your City, One Box at a Time."', 10 * size[0], 70 * size[0])
+	textSize(35 * size[0])
 	pop()
 	Page();
 	var bd = [];
@@ -91,4 +98,17 @@ function draw() {
 	}else{
 		ml = 0;
 	}
+	if(lodp == 1) {
+		if(li[0] == 0) {
+		loadPage(3, 1)
+		}else{
+			loadPage(4,1)
+		}
+		lodp = 0;
+	}
+	if(lodp == 2) {
+		loadPage(3, 1)
+		lodp = 3
+	}
+
 }
