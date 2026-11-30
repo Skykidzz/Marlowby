@@ -8,6 +8,7 @@ var fonts = []
 var gitlink = "https://github.com/Skykidzz/Marlowby"
 var li = [0]
 var lodp = 0;
+var ac = 0;
 
 function preload() {
  	   fonts.push("default")
@@ -23,6 +24,8 @@ function preload() {
 }
 
 function setup() {
+	ac = getItem("acc")
+	login()
 	// [Background, Misc A, Misc B,  Nav bar, Text]
 	cosc = [color(0,0,0), color(30,30,30), color(0,0,0,100), color(50,50,50, 200), color(255,255,255)]
 	createWindow(400, 1800)
@@ -32,6 +35,13 @@ function setup() {
 	for(var i = 3; i > -1; i--) {
         butt.push(new buttons(ss[2] - 125 * (i + 1), 0, 125, 70, 0, -(i - 3)))
        }
+}
+
+async function login() {
+	if(ac !== null && ac !== 0) {
+		var pac = await sendInfo({pack: "getinfACL", user: ac[0], pass: ac[1]}, true)
+		 li = [1, pac.message[1], pac.message[2]]
+	}
 }
 
 function grad(x,y,w,h,c1,c2,a) {

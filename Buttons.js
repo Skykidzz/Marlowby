@@ -222,6 +222,7 @@ if(this.x < mouseX && this.x + this.w > mouseX && this.y < mouseY && this.y + th
 				if(pac.message[0] == "t") {
 					//[logged in, user number, [username, password]]
 					li = [1, pac.message[1], pac.message[2]]
+					storeItem("acc", [pac.message[2][0], pac.message[2][1]])
 					//print(li)
 					gt[2] = "Success!"
 					gt[3] = 1
@@ -232,6 +233,7 @@ if(this.x < mouseX && this.x + this.w > mouseX && this.y < mouseY && this.y + th
 			}
 			if(this.b == 2) {
 				lodp = 2
+				storeItem("acc", 0)
 			}
 			if(this.b == 1) {	
 				var pac = await sendInfo({pack: "getinfAC", user: inpb[2].value()}, true)
