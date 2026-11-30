@@ -41,6 +41,7 @@ async function login() {
 	if(ac !== null && ac !== 0) {
 		var pac = await sendInfo({pack: "getinfACL", user: ac[0], pass: ac[1]}, true)
 		 li = [1, pac.message[1], pac.message[2]]
+		 plan =  pac.message[2][2]
 	}
 }
 
